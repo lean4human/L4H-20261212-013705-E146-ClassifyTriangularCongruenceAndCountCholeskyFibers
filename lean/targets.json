@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-013705-E146-ClassifyTriangularCongruenceAndCountCholeskyFibers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T_n(F)$ and $\\operatorname{Sym}_n(F)$ be the sets of upper triangular and symmetric $n\times n$ matrices over $F$, respectively. Classify the orbits on $\\operatorname{Sym}_n(F)$ under $A\\mapsto P^{\\mathsf T}AP$, where $P\\in T_n(F)$ is invertible. Give one normal form per orbit and prove a criterion that is both necessary and sufficient for two targets to be in the same orbit. For each normal form $C$, including those on the singular boundary, give directly the fiber size\n$$\n\\nu_q(C)=\\#\\{U\\in T_n(F)\\mid U^{\\mathsf T}U=C\\}.\n$$\nThe classification applies to every symmetric target, including those with empty Cholesky fiber.\n\nThe Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify\n$$\nq^{|H|}\\nu_q(C)=\n\\sum_{b\\in F^H}\n\\psi\\!\\left(-\\sum_{(j,k)\\in H} b_{jk}C_{jk}\\right)\n\\prod_{i=1}^{n}\n\\left(\\sum_{x\\in F^{n-i+1}}\n\\psi\\!\\left(\\sum_{i\\le j\\le k\\le n} b_{jk}x_jx_k\\right)\\right),\n$$\nwhere the coordinates of $x$ are indexed by $i,\\ldots,n$. This formula uses the entries of $C$ and sums over field coefficients and individual row vectors.",
+          "title": "Upper triangular congruence orbits and Cholesky fiber counts over finite fields",
+          "value": "An orbit classification organizes all symmetric targets by their normal forms and makes the root count accessible from each form, including when leading principal minors vanish."
+        },
+        "zh": {
+          "statement": "记 $T_n(F)$ 和 $\\operatorname{Sym}_n(F)$ 分别为 $F$ 上的 $n\times n$ 上三角矩阵集合和对称矩阵集合。分类 $\\operatorname{Sym}_n(F)$ 在 $A\\mapsto P^{\\mathsf T}AP$ 作用下的轨道，其中 $P\\in T_n(F)$ 可逆。为每条轨道给出唯一正规形，并证明两个目标处在同一轨道的充要判据。对每个正规形 $C$ 直接给出纤维基数，包括奇异边界上的正规形。\n$$\n\\nu_q(C)=\\#\\{U\\in T_n(F)\\mid U^{\\mathsf T}U=C\\}.\n$$\n分类覆盖所有对称目标，包括 Cholesky 纤维为空的目标。\n\nLean 目标要求为每个阶数给出有限个条目模式，在相同的特征情形中统一使用。在特征二时，代表元的条目取 $0$ 或 $1$。在奇特征时，条目取 $0$、$1$ 或同一个非零非平方元 $\\delta$。解答须给出模式列表并证明完备性与唯一性。直接计数部分采用下列有限特征标和。令 $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$，取任意以 $\\mathbb{C}^{\\times}$ 为值域的非平凡加性特征标 $\\psi$，验证\n$$\nq^{|H|}\\nu_q(C)=\n\\sum_{b\\in F^H}\n\\psi\\!\\left(-\\sum_{(j,k)\\in H} b_{jk}C_{jk}\\right)\n\\prod_{i=1}^{n}\n\\left(\\sum_{x\\in F^{n-i+1}}\n\\psi\\!\\left(\\sum_{i\\le j\\le k\\le n} b_{jk}x_jx_k\\right)\\right),\n$$\n其中 $x$ 的坐标下标为 $i,\\ldots,n$。等式右侧使用 $C$ 的条目，并对域上的系数和单行向量求和。",
+          "title": "有限域上的上三角合同轨道及 Cholesky 纤维计数",
+          "value": "轨道分类把所有对称目标归入可辨识的正规形，使得在有顺序主子式为零时也能从正规形计算根的总数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hongfeng Wu",
+          "Kai Zhou"
+        ],
+        "locator": "Section Eight, item Two, page Forty-Three",
+        "path": "README.md",
+        "prior_credit": "Hongfeng Wu and Kai Zhou posed the orbit classification and direct counting question. They proved invariance of the fiber size under upper triangular congruence, an exact first-pivot recurrence for arbitrary symmetric targets, and a product formula on the locus of nonvanishing leading principal minors.",
+        "revision": "908049012d534089530f791bc2bebfc7f048e01b",
+        "sha256": "4117f4ec7287fd6686d6ee352a3ba385e056f836ae743688098b74ff012e99ef"
+      },
+      "state": "preparing",
+      "target_digest": "11aa63106d1574f24dee31089e5a97fd7d7f140859a3815b08541df248626d7c"
+    }
+  }
 }
