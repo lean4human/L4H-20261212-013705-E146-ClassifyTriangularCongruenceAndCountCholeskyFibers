@@ -1,0 +1,154 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F=\\mathbb{F}_q$ be any finite field, of characteristic two or odd characteristic, and let $n\\ge 0$. As in the paper, the empty matrix has one upper triangular Cholesky root.",
+      "id": "order-field",
+      "lean_fragment": "  ∀ n : ℕ,\n    let Pattern := Matrix (Fin n) (Fin n) (Fin 3)\n    ∃ evenForms oddForms : Finset Pattern,\n      (∀ code ∈ evenForms, ∀ i j, code i j ≠ 2) ∧\n      ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n        let Square := Matrix (Fin n) (Fin n) F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify",
+      "id": "field-uniform-patterns",
+      "lean_fragment": "    let Pattern := Matrix (Fin n) (Fin n) (Fin 3)\n    ∃ evenForms oddForms : Finset Pattern,\n      (∀ code ∈ evenForms, ∀ i j, code i j ≠ 2) ∧\n      ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify",
+      "id": "characteristic-alphabet",
+      "lean_fragment": "        let forms := if (2 : F) = 0 then evenForms else oddForms\n        let upper := fun (M : Square) => ∀ i j, j < i → M i j = 0\n        let congruent := fun (A B : Square) =>\n          ∃ P : Square, upper P ∧ Matrix.det P ≠ 0 ∧ Matrix.transpose P * A * P = B\n        ∃ δ : F,\n          (if (2 : F) = 0 then δ = 0 else δ ≠ 0 ∧ ∀ x : F, x * x ≠ δ) ∧\n          let representative : Pattern → Square := fun code i j =>\n            if code i j = 0 then 0 else if code i j = 1 then 1 else δ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_n(F)$ and $\\operatorname{Sym}_n(F)$ be the sets of upper triangular and symmetric $n\\times n$ matrices over $F$, respectively. Classify the orbits on $\\operatorname{Sym}_n(F)$ under $A\\mapsto P^{\\mathsf T}AP$, where $P\\in T_n(F)$ is invertible. Give one normal form per orbit and prove a criterion that is both necessary and sufficient for two targets to be in the same orbit. For each normal form $C$, including those on the singular boundary, give directly the fiber size",
+      "id": "triangular-congruence",
+      "lean_fragment": "        let upper := fun (M : Square) => ∀ i j, j < i → M i j = 0\n        let congruent := fun (A B : Square) =>\n          ∃ P : Square, upper P ∧ Matrix.det P ≠ 0 ∧ Matrix.transpose P * A * P = B",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_n(F)$ and $\\operatorname{Sym}_n(F)$ be the sets of upper triangular and symmetric $n\\times n$ matrices over $F$, respectively. Classify the orbits on $\\operatorname{Sym}_n(F)$ under $A\\mapsto P^{\\mathsf T}AP$, where $P\\in T_n(F)$ is invertible. Give one normal form per orbit and prove a criterion that is both necessary and sufficient for two targets to be in the same orbit. For each normal form $C$, including those on the singular boundary, give directly the fiber size\n$$\n\\nu_q(C)=\\#\\{U\\in T_n(F)\\mid U^{\\mathsf T}U=C\\}.\n$$\nThe classification applies to every symmetric target, including those with empty Cholesky fiber.",
+      "id": "cholesky-fiber",
+      "lean_fragment": "          let fiberSize := fun (A : Square) =>\n            Nat.card {U : Square // upper U ∧ Matrix.transpose U * U = A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify\n$$\nq^{|H|}\\nu_q(C)=\n\\sum_{b\\in F^H}\n\\psi\\!\\left(-\\sum_{(j,k)\\in H} b_{jk}C_{jk}\\right)",
+      "id": "upper-position-coefficients",
+      "lean_fragment": "        let Square := Matrix (Fin n) (Fin n) F\n        let UpperPosition := {ij : Fin n × Fin n // ij.1 ≤ ij.2}\n        let Coefficients := UpperPosition → F",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "q^{|H|}\\nu_q(C)=\n\\sum_{b\\in F^H}\n\\psi\\!\\left(-\\sum_{(j,k)\\in H} b_{jk}C_{jk}\\right)",
+      "id": "target-pairing",
+      "lean_fragment": "          let pairing := fun (b : Coefficients) (A : Square) =>\n            Finset.univ.sum (fun ij : UpperPosition => b ij * A ij.val.1 ij.val.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\prod_{i=1}^{n}\n\\left(\\sum_{x\\in F^{n-i+1}}\n\\psi\\!\\left(\\sum_{i\\le j\\le k\\le n} b_{jk}x_jx_k\\right)\\right),\n$$\nwhere the coordinates of $x$ are indexed by $i,\\ldots,n$. This formula uses the entries of $C$ and sums over field coefficients and individual row vectors.",
+      "id": "row-vector-factors",
+      "lean_fragment": "          let rowSum := fun (ψ : F → ℂ) (b : Coefficients) (i : Fin n) =>\n            Finset.univ.sum (fun x : {j : Fin n // i ≤ j} → F =>\n              ψ (Finset.univ.sum (fun ij : UpperPosition =>\n                if hj : i ≤ ij.val.1 then\n                  b ij * x ⟨ij.val.1, hj⟩ * x ⟨ij.val.2, le_trans hj ij.property⟩\n                else 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify",
+      "id": "additive-character-definition",
+      "lean_fragment": "          let nontrivialAdditiveCharacter := fun (ψ : F → ℂ) =>\n            ψ 0 = 1 ∧ (∀ s t : F, ψ (s + t) = ψ s * ψ t) ∧\n              ∃ s : F, ψ s ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_n(F)$ and $\\operatorname{Sym}_n(F)$ be the sets of upper triangular and symmetric $n\\times n$ matrices over $F$, respectively. Classify the orbits on $\\operatorname{Sym}_n(F)$ under $A\\mapsto P^{\\mathsf T}AP$, where $P\\in T_n(F)$ is invertible. Give one normal form per orbit and prove a criterion that is both necessary and sufficient for two targets to be in the same orbit. For each normal form $C$, including those on the singular boundary, give directly the fiber size",
+      "id": "symmetric-representatives",
+      "lean_fragment": "          (∀ code ∈ forms, Matrix.transpose (representative code) = representative code) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_n(F)$ and $\\operatorname{Sym}_n(F)$ be the sets of upper triangular and symmetric $n\\times n$ matrices over $F$, respectively. Classify the orbits on $\\operatorname{Sym}_n(F)$ under $A\\mapsto P^{\\mathsf T}AP$, where $P\\in T_n(F)$ is invertible. Give one normal form per orbit and prove a criterion that is both necessary and sufficient for two targets to be in the same orbit. For each normal form $C$, including those on the singular boundary, give directly the fiber size\n$$\n\\nu_q(C)=\\#\\{U\\in T_n(F)\\mid U^{\\mathsf T}U=C\\}.\n$$\nThe classification applies to every symmetric target, including those with empty Cholesky fiber.",
+      "id": "complete-unique-classification",
+      "lean_fragment": "          (∀ A : Square, Matrix.transpose A = A →\n            ∃! code : Pattern, code ∈ forms ∧ congruent A (representative code)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_n(F)$ and $\\operatorname{Sym}_n(F)$ be the sets of upper triangular and symmetric $n\\times n$ matrices over $F$, respectively. Classify the orbits on $\\operatorname{Sym}_n(F)$ under $A\\mapsto P^{\\mathsf T}AP$, where $P\\in T_n(F)$ is invertible. Give one normal form per orbit and prove a criterion that is both necessary and sufficient for two targets to be in the same orbit. For each normal form $C$, including those on the singular boundary, give directly the fiber size",
+      "id": "same-orbit-criterion",
+      "lean_fragment": "          (∀ A B : Square, Matrix.transpose A = A → Matrix.transpose B = B →\n            (congruent A B ↔\n              ∃ code ∈ forms, congruent A (representative code) ∧\n                congruent B (representative code))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify",
+      "id": "nontrivial-character-exists",
+      "lean_fragment": "          (∃ ψ : F → ℂ, nontrivialAdditiveCharacter ψ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify\n$$\nq^{|H|}\\nu_q(C)=\n\\sum_{b\\in F^H}\n\\psi\\!\\left(-\\sum_{(j,k)\\in H} b_{jk}C_{jk}\\right)\n\\prod_{i=1}^{n}\n\\left(\\sum_{x\\in F^{n-i+1}}\n\\psi\\!\\left(\\sum_{i\\le j\\le k\\le n} b_{jk}x_jx_k\\right)\\right),\n$$\nwhere the coordinates of $x$ are indexed by $i,\\ldots,n$. This formula uses the entries of $C$ and sums over field coefficients and individual row vectors.",
+      "id": "direct-count-all-representatives",
+      "lean_fragment": "          (∀ (ψ : F → ℂ), nontrivialAdditiveCharacter ψ →\n            ∀ code ∈ forms,\n              (Fintype.card F : ℂ) ^ Fintype.card UpperPosition *\n                (fiberSize (representative code) : ℂ) =\n              Finset.univ.sum (fun b : Coefficients =>\n                ψ (-(pairing b (representative code))) *\n                  Finset.univ.prod (fun i : Fin n => rowSum ψ b i)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fb4c000dc84eaf57a833b0b8125163fcab1ec302",
+  "reading": {
+    "en": {
+      "contribution": "For each order, specify two finite sets of entry patterns that work uniformly over finite fields of characteristic two and odd characteristic, respectively. Prove that each orbit of symmetric targets has exactly one chosen representative, establish the common-representative criterion, and prove the given additive-character sum for every chosen representative, including those with empty fibers.",
+      "credit": "Hongfeng Wu and Kai Zhou pose the classification and direct counting question in Section 8 of their first preprint. Proposition 2.4 proves congruence invariance for every symmetric target. Theorem 3.1 gives the first-pivot recurrence and Corollary 3.4 gives the product formula when the leading principal minors are nonzero.",
+      "motivation": "Upper triangular congruence organizes symmetric matrices into classes with a common Cholesky fiber size. When a leading principal minor vanishes, the first-pivot recurrence can branch or end with an empty fiber. Normal forms provide a way to describe those targets and evaluate their fiber sizes.",
+      "statement": "Let $T_n(F)$ and $\\operatorname{Sym}_n(F)$ be the sets of upper triangular and symmetric $n\\times n$ matrices over $F$, respectively. Classify the orbits on $\\operatorname{Sym}_n(F)$ under $A\\mapsto P^{\\mathsf T}AP$, where $P\\in T_n(F)$ is invertible. Give one normal form per orbit and prove a criterion that is both necessary and sufficient for two targets to be in the same orbit. For each normal form $C$, including those on the singular boundary, give directly the fiber size\n$$\n\\nu_q(C)=\\#\\{U\\in T_n(F)\\mid U^{\\mathsf T}U=C\\}.\n$$\nThe classification applies to every symmetric target, including those with empty Cholesky fiber.\n\nThe Lean target asks for finite lists of entry patterns for each order, uniform within each characteristic case. In characteristic two the representatives use $0$ and $1$. In odd characteristic they use $0$, $1$ and one nonzero nonsquare $\\delta$. The solution must specify the lists and prove completeness and uniqueness. For the direct count, the Lean target uses the following finite character sum. Set $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$, and let $\\psi$ be any nontrivial additive character of $F$ with values in $\\mathbb{C}^{\\times}$. Verify\n$$\nq^{|H|}\\nu_q(C)=\n\\sum_{b\\in F^H}\n\\psi\\!\\left(-\\sum_{(j,k)\\in H} b_{jk}C_{jk}\\right)\n\\prod_{i=1}^{n}\n\\left(\\sum_{x\\in F^{n-i+1}}\n\\psi\\!\\left(\\sum_{i\\le j\\le k\\le n} b_{jk}x_jx_k\\right)\\right),\n$$\nwhere the coordinates of $x$ are indexed by $i,\\ldots,n$. This formula uses the entries of $C$ and sums over field coefficients and individual row vectors.",
+      "title": "Upper triangular congruence orbits and Cholesky fiber counts over finite fields"
+    },
+    "zh": {
+      "contribution": "对每个阶数给出两组有限条目模式，分别统一适用于特征二和奇特征的有限域。证明每个对称目标的轨道恰有一个选定正规形，建立共同正规形的充要判据，并对每个选定代表元证明给定的加性特征标求和式，涵盖奇异边界和空纤维。",
+      "credit": "Hongfeng Wu 与 Kai Zhou 在第一版预印本第 8 节提出分类和直接计数问题。命题 2.4 证明所有对称目标的合同不变性，定理 3.1 给出首枢轴递推，推论 3.4 给出顺序主子式全非零时的乘积公式。",
+      "motivation": "同一上三角合同轨道中的对称矩阵具有相同的 Cholesky 纤维基数。顺序主子式出现零值时，首枢轴递推可能产生分支，也可能得到空纤维。正规形用于描述这些目标并从其条目计算纤维基数。",
+      "statement": "记 $T_n(F)$ 和 $\\operatorname{Sym}_n(F)$ 分别为 $F$ 上的 $n\\times n$ 上三角矩阵集合和对称矩阵集合。分类 $\\operatorname{Sym}_n(F)$ 在 $A\\mapsto P^{\\mathsf T}AP$ 作用下的轨道，其中 $P\\in T_n(F)$ 可逆。为每条轨道给出唯一正规形，并证明两个目标处在同一轨道的充要判据。对每个正规形 $C$ 直接给出纤维基数，包括奇异边界上的正规形。\n$$\n\\nu_q(C)=\\#\\{U\\in T_n(F)\\mid U^{\\mathsf T}U=C\\}.\n$$\n分类覆盖所有对称目标，包括 Cholesky 纤维为空的目标。\n\nLean 目标要求为每个阶数给出有限个条目模式，在相同的特征情形中统一使用。在特征二时，代表元的条目取 $0$ 或 $1$。在奇特征时，条目取 $0$、$1$ 或同一个非零非平方元 $\\delta$。解答须给出模式列表并证明完备性与唯一性。直接计数部分采用下列有限特征标和。令 $H=\\{(j,k)\\mid 1\\le j\\le k\\le n\\}$，取任意以 $\\mathbb{C}^{\\times}$ 为值域的非平凡加性特征标 $\\psi$，验证\n$$\nq^{|H|}\\nu_q(C)=\n\\sum_{b\\in F^H}\n\\psi\\!\\left(-\\sum_{(j,k)\\in H} b_{jk}C_{jk}\\right)\n\\prod_{i=1}^{n}\n\\left(\\sum_{x\\in F^{n-i+1}}\n\\psi\\!\\left(\\sum_{i\\le j\\le k\\le n} b_{jk}x_jx_k\\right)\\right),\n$$\n其中 $x$ 的坐标下标为 $i,\\ldots,n$。等式右侧使用 $C$ 的条目，并对域上的系数和单行向量求和。",
+      "title": "有限域上的上三角合同轨道及 Cholesky 纤维计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-013705-E146-ClassifyTriangularCongruenceAndCountCholeskyFibers",
+  "review_scope": {
+    "boundary_cases": "零阶有唯一的空矩阵根，唯一空系数使外层和有一项，行积为 1。A 或 C 可以奇异，也可以有空纤维。特征二包含所有 2 的幂阶有限域，奇特征包含全部奇素数幂阶域。",
+    "correspondence": {
+      "conclusion": "每个所选代表元对称，每个对称目标对应恰一个所选编码，两目标合同当且仅当归于共同代表元。每个代表元的纤维基数满足按其条目求值的特征标恒等式。",
+      "correspondence": "行列式非零落实 P 的可逆性，转置等式落实对称性，Nat.card 计满足上三角和 Gram 等式的全部 U。Fin n 下标经加一对应题面，H 中每个对称坐标只取一次。特征标正交性将逐行展开直接变成所需计数。",
+      "definitions": "第 1 节规定 n×n 上三角矩阵及对称矩阵。定义 2.1 和 2.3 用 UᵀU=A 定义根和纤维基数。冻结题面定义上三角坐标集 H、各行向量空间以及复值非平凡加性特征标。",
+      "hypotheses": "每个 n∈ℕ 有两组先于 F 选择的有限编码。F 是任意有限域，按特征二和奇特征解码。作用矩阵 P 须上三角且可逆，分类目标须对称，计数中的 ψ 可取任何合格字符。",
+      "reviewer": "site-review-AEmGj6R0Wb21R6paQOak8kXwz8VZyHk3ahj9E2lGe6I",
+      "scope": "第 8 节第 (ii) 项是该固定版本所记开放问题。唯一正规形及共同代表元判据落实分类，跨域模式、字母表和具体有限特征标式是冻结题面的细化。命题 2.4、定理 3.1 和推论 3.4 提供已知结果，第 (iii) 项另问分支压缩与计算复杂度。",
+      "source_statement": "arXiv:2609.00533v1 第 43 页第 8 节第 (ii) 项要求分类 Sym_n(F_q) 上可逆上三角矩阵的 A↦PᵀAP 合同轨道，并对每个正规形直接给出 ν_q，明示包括奇异边界。"
+    },
+    "dependencies": "Lean 声明导入 Mathlib，以 Matrix、Finset、Fintype、Nat.card 及复数运算表达目标。配对计数依据可逆标量乘法、有限加性群的字符正交性和矩阵乘法逐行展开。命题 2.4 提供向同轨道目标转用计数的数学依据。",
+    "domains": "矩阵空间覆盖每个自然数阶数和所有有限域的同构类。F : Type 配有 Field、Fintype 及 DecidableEq，每个分支的编码集先于域选择。作用矩阵和根都是 Fin n 上的方阵，字符在 F 中取自变量并在 ℂ 中取值。",
+    "nonvacuity": "零矩阵迫使所选模式集合实际具有轨道见证。奇特征中 F× 的平方映射像大小为 (q−1)/2，故存在非零非平方元。有限域到素域的非零线性泛函与复本原单位根给出非平凡 ψ，且 q^|H| 非零。",
+    "preparer": "site-publication-fb4c000dc84eaf57a833b0b8125163fcab1ec302",
+    "reviewer": "site-review-AEmGj6R0Wb21R6paQOak8kXwz8VZyHk3ahj9E2lGe6I",
+    "source_sha256": "4c8c6b0b6b845bc9fa8316df828c18049d5d600626785d063d8a4ade790c25b7",
+    "target_digest": "11aa63106d1574f24dee31089e5a97fd7d7f140859a3815b08541df248626d7c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hongfeng Wu",
+      "Kai Zhou"
+    ],
+    "locator": "Section Eight, item Two, page Forty-Three",
+    "path": "README.md",
+    "prior_credit": "Hongfeng Wu and Kai Zhou posed the orbit classification and direct counting question. They proved invariance of the fiber size under upper triangular congruence, an exact first-pivot recurrence for arbitrary symmetric targets, and a product formula on the locus of nonvanishing leading principal minors.",
+    "revision": "fb4c000dc84eaf57a833b0b8125163fcab1ec302",
+    "sha256": "4c8c6b0b6b845bc9fa8316df828c18049d5d600626785d063d8a4ade790c25b7"
+  },
+  "source_digest": "4c8c6b0b6b845bc9fa8316df828c18049d5d600626785d063d8a4ade790c25b7",
+  "sources": {
+    "README.md": {
+      "sha256": "4c8c6b0b6b845bc9fa8316df828c18049d5d600626785d063d8a4ade790c25b7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    let Pattern := Matrix (Fin n) (Fin n) (Fin 3)\n    ∃ evenForms oddForms : Finset Pattern,\n      (∀ code ∈ evenForms, ∀ i j, code i j ≠ 2) ∧\n      ∀ (F : Type) [Field F] [Fintype F] [DecidableEq F],\n        let Square := Matrix (Fin n) (Fin n) F\n        let UpperPosition := {ij : Fin n × Fin n // ij.1 ≤ ij.2}\n        let Coefficients := UpperPosition → F\n        let forms := if (2 : F) = 0 then evenForms else oddForms\n        let upper := fun (M : Square) => ∀ i j, j < i → M i j = 0\n        let congruent := fun (A B : Square) =>\n          ∃ P : Square, upper P ∧ Matrix.det P ≠ 0 ∧ Matrix.transpose P * A * P = B\n        ∃ δ : F,\n          (if (2 : F) = 0 then δ = 0 else δ ≠ 0 ∧ ∀ x : F, x * x ≠ δ) ∧\n          let representative : Pattern → Square := fun code i j =>\n            if code i j = 0 then 0 else if code i j = 1 then 1 else δ\n          let fiberSize := fun (A : Square) =>\n            Nat.card {U : Square // upper U ∧ Matrix.transpose U * U = A}\n          let pairing := fun (b : Coefficients) (A : Square) =>\n            Finset.univ.sum (fun ij : UpperPosition => b ij * A ij.val.1 ij.val.2)\n          let rowSum := fun (ψ : F → ℂ) (b : Coefficients) (i : Fin n) =>\n            Finset.univ.sum (fun x : {j : Fin n // i ≤ j} → F =>\n              ψ (Finset.univ.sum (fun ij : UpperPosition =>\n                if hj : i ≤ ij.val.1 then\n                  b ij * x ⟨ij.val.1, hj⟩ * x ⟨ij.val.2, le_trans hj ij.property⟩\n                else 0)))\n          let nontrivialAdditiveCharacter := fun (ψ : F → ℂ) =>\n            ψ 0 = 1 ∧ (∀ s t : F, ψ (s + t) = ψ s * ψ t) ∧\n              ∃ s : F, ψ s ≠ 1\n          (∀ code ∈ forms, Matrix.transpose (representative code) = representative code) ∧\n          (∀ A : Square, Matrix.transpose A = A →\n            ∃! code : Pattern, code ∈ forms ∧ congruent A (representative code)) ∧\n          (∀ A B : Square, Matrix.transpose A = A → Matrix.transpose B = B →\n            (congruent A B ↔\n              ∃ code ∈ forms, congruent A (representative code) ∧\n                congruent B (representative code))) ∧\n          (∃ ψ : F → ℂ, nontrivialAdditiveCharacter ψ) ∧\n          (∀ (ψ : F → ℂ), nontrivialAdditiveCharacter ψ →\n            ∀ code ∈ forms,\n              (Fintype.card F : ℂ) ^ Fintype.card UpperPosition *\n                (fiberSize (representative code) : ℂ) =\n              Finset.univ.sum (fun b : Coefficients =>\n                ψ (-(pairing b (representative code))) *\n                  Finset.univ.prod (fun i : Fin n => rowSum ψ b i)))\n",
+    "state": "preparing",
+    "target_digest": "11aa63106d1574f24dee31089e5a97fd7d7f140859a3815b08541df248626d7c"
+  },
+  "target_id": "proposition"
+}
